@@ -1,0 +1,1 @@
+import{n as e}from"./card-player.Brq6BNbH.js";for(let t of document.querySelectorAll(`[data-static-card]`))e(t);
