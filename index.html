@@ -24,8 +24,8 @@
 </div>
 </dialog>
 <script type="module">
-// opens 30s after load, then 30s after each close; stops once the visitor sends the form
-const d=document.querySelector('[data-poster]'),T=30000;let sent=false,t;
+// opens 60s after load, then 60s after each close; stops once the visitor sends the form
+const d=document.querySelector('[data-poster]'),T=60000;let sent=false,t;
 const later=()=>{clearTimeout(t);if(!sent)t=setTimeout(()=>document.hidden||document.querySelector('dialog[open]')?later():d.showModal(),T)};
 const shut=()=>{d.classList.add('out');setTimeout(()=>{d.close();d.classList.remove('out')},160)};
 d.addEventListener('close',later);
