@@ -34,7 +34,7 @@ d.addEventListener('cancel',e=>{e.preventDefault();shut()});
 d.addEventListener('click',e=>{if(e.target===d)shut()});
 d.querySelector('[data-poster-form]').addEventListener('submit',async e=>{e.preventDefault();const F=e.target,f=new FormData(F),v=k=>String(f.get(k)).trim(),m=d.querySelector('[data-poster-done]'),btn=F.querySelector('[type=submit]');
 if(f.get('botcheck'))return;btn.disabled=true;m.hidden=false;m.textContent='Sending...';
-try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'WEB3FORMS_KEY',subject:'Game idea from '+v('name'),from_name:'Aatir Mumtaz website',name:v('name'),email:v('email'),message:v('message')})}),j=await r.json().catch(()=>({}));
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'3f00b7b4-06b9-4ec0-950c-85e788b9fc79',subject:'Game idea from '+v('name'),from_name:'Aatir Mumtaz website',name:v('name'),email:v('email'),message:v('message')})}),j=await r.json().catch(()=>({}));
 if(!r.ok||j.success===false)throw 0;sent=true;F.reset();m.textContent="Sent! I'll reply to "+v('email')+' soon.'}
 catch{m.textContent="That didn't send. Your email app will open instead.";location.href=`mailto:Aaterdgk@gmail.com?subject=${encodeURIComponent('Game idea from '+v('name'))}&body=${encodeURIComponent(v('message')+'\n\n'+v('name')+'\n'+v('email'))}`}
 finally{btn.disabled=false}});
